@@ -1,15 +1,16 @@
-// TODO: Confirm additional frameworks and design tools before listing them here.
 export const skills = {
-  Frontend: [
-    "Frontend development",
-    "Responsive web design",
-    "Web and mobile applications",
-  ],
-  Design: ["User interface design", "Graphic design"],
-  Tools: [
-    "Python",
-    "Databases",
-    "Networking",
-    "Digital document and spreadsheet management",
+  Frontend: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"],
+  Backend: ["PHP", "Python", "Node.js", "Express.js", "REST APIs"],
+  Mobile: ["React Native", "Expo", "Kotlin (Android)", "Swift (iOS)"],
+  Databases: ["SQL", "MySQL", "PostgreSQL (Supabase)"],
+  Design: ["UI/UX Design", "Figma", "Adobe Photoshop", "Canva"],
+  Tools: ["Git", "Notion"],
+  "Soft skills": [
+    "Oral and written communication",
+    "Teamwork and collaboration",
+    "Creativity",
+    "Time management",
+    "Adaptability",
+    "Willingness to learn",
   ],
 };

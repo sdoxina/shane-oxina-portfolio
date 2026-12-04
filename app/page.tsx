@@ -5,11 +5,25 @@ import { skills } from "@/content/skills";
 import { certifications } from "@/content/certifications";
 import { education } from "@/content/education";
 import { experience } from "@/content/experience";
-import { designDescription, designSamples } from "@/content/design";
 import { currently } from "@/content/currently";
-import { HeroArt, CopyEmail } from "@/components/interactions";
+import { HeroArt } from "@/components/interactions";
 import { SocialLinks } from "@/components/chrome";
+import { newTab } from "@/components/links";
 import { ProjectCard, SectionTitle, TagList } from "@/components/portfolio";
+
+const monthYear = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function CredentialDate({ value }: { value: string }) {
+  return (
+    <time dateTime={value}>
+      {monthYear.format(new Date(`${value}-01T00:00:00Z`))}
+    </time>
+  );
+}
 
 export default function Home() {
   const internship = [
@@ -39,13 +53,13 @@ export default function Home() {
           <p className="hero-description">{profile.summary}</p>
           <div className="hero-actions">
             <a className="button primary" href="#work">
-              View work
+              View projects
             </a>
             <a className="button" href={profile.resume} download>
               Download résumé
             </a>
-            <a className="button quiet" href="#contact">
-              Say hi
+            <a className="button" href="#contact">
+              Contact
             </a>
           </div>
           <SocialLinks />
@@ -53,45 +67,9 @@ export default function Home() {
         <HeroArt />
       </section>
 
-      <section id="work" className="shell section">
-        <SectionTitle>Selected work</SectionTitle>
-        <div className="projects">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </section>
-
-      <section id="design" className="shell section">
-        <div className="design-panel paper">
-          <div>
-            <SectionTitle>Design corner</SectionTitle>
-            <p>{designDescription}</p>
-          </div>
-          {designSamples.length > 0 ? (
-            <div className="design-gallery">
-              {designSamples.map(({ caption, alt, ...image }) => (
-                <figure key={image.src}>
-                  <Image {...image} alt={alt} />
-                  <figcaption>{caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          ) : (
-            <Image
-              className="design-art"
-              src="/art/design-corner.svg"
-              alt=""
-              width={350}
-              height={180}
-            />
-          )}
-        </div>
-      </section>
-
-      <section id="about" className="shell section about-layout">
+      <section className="shell section about-layout" aria-labelledby="about">
         <div>
-          <SectionTitle>About me</SectionTitle>
+          <SectionTitle id="about">About</SectionTitle>
           <p>{profile.about}</p>
           {profile.funFacts.length > 0 && (
             <ul>
@@ -116,8 +94,8 @@ export default function Home() {
         )}
       </section>
 
-      <section id="skills" className="shell section">
-        <SectionTitle>Skills</SectionTitle>
+      <section className="shell section" aria-labelledby="skills">
+        <SectionTitle id="skills">Skills</SectionTitle>
         <div className="skill-grid">
           {Object.entries(skills).map(([group, tags]) => (
             <article key={group} className="paper skill-card">
@@ -128,75 +106,116 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="credentials" className="shell section">
-        <SectionTitle>Credentials & education</SectionTitle>
-        <h3 className="subheading">Certifications</h3>
-        <div className="credential-grid">
-          {certifications.map(({ title, issuer, date, credentialUrl }) => (
-            <article className="paper credential-card" key={title}>
-              <span aria-hidden="true" className="credential-mark">
-                ✧
-              </span>
-              <h4>{title}</h4>
-              <p>{issuer}</p>
-              <p>{date}</p>
-              {credentialUrl && (
-                <a className="text-link" href={credentialUrl}>
-                  Verify credential
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-        <div className="background-grid">
-          {[
-            { label: "Education", entries: education },
-            { label: "Experience", entries: experience },
-          ].map(({ label, entries }) => (
-            <section className="paper background-card" key={label}>
-              <h3>{label}</h3>
-              {entries.map(({ title, organization, detail, dates }) => (
-                <article key={title}>
-                  <h4>{title}</h4>
-                  <p className="timeline-date">{dates}</p>
-                  {organization && <p>{organization}</p>}
-                  {detail && <p>{detail}</p>}
-                </article>
-              ))}
-            </section>
+      <section className="shell section" aria-labelledby="work">
+        <SectionTitle id="work">Projects</SectionTitle>
+        <div className="projects">
+          {projects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       </section>
 
-      <section id="contact" className="shell section">
+      <section className="shell section" aria-labelledby="credentials">
+        <SectionTitle id="credentials">Certifications</SectionTitle>
+        <div className="credential-grid">
+          {certifications.map(
+            ({
+              title,
+              issuer,
+              issued,
+              expires,
+              lifetime,
+              credentialId,
+              credentialUrl,
+            }) => (
+              <article className="paper credential-card" key={title}>
+                <h3>{title}</h3>
+                <p>{issuer}</p>
+                <p className="credential-dates">
+                  Issued <CredentialDate value={issued} />
+                  {expires && (
+                    <>
+                      {" "}
+                      · Expires <CredentialDate value={expires} />
+                    </>
+                  )}
+                  {lifetime && " · Lifetime"}
+                </p>
+                {credentialId && (
+                  <p className="credential-id">
+                    Credential ID <span>{credentialId}</span>
+                  </p>
+                )}
+                {credentialUrl && (
+                  <a
+                    className="text-link credential-link"
+                    href={credentialUrl}
+                    {...newTab}
+                    aria-label={`Verify credential for ${title}`}
+                  >
+                    Verify credential
+                  </a>
+                )}
+              </article>
+            ),
+          )}
+        </div>
+      </section>
+
+      <section className="shell section" aria-labelledby="education">
+        <SectionTitle id="education">Education</SectionTitle>
+        <div className="background-grid">
+          {education.map(({ title, organization, detail, dates }) => (
+            <article className="paper background-card" key={title}>
+              <h3>{organization}</h3>
+              <p>{title}</p>
+              {detail && <p>{detail}</p>}
+              <p className="timeline-date">{dates}</p>
+            </article>
+          ))}
+        </div>
+        <h3 className="subheading experience-heading">Experience</h3>
+        <div className="background-grid">
+          {experience.map(({ title, organization, detail, dates }) => (
+            <article className="paper background-card" key={title}>
+              <h4>{title}</h4>
+              <p className="timeline-date">{dates}</p>
+              {organization && <p>{organization}</p>}
+              {detail && <p>{detail}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="shell section" aria-labelledby="contact">
         <div className="contact-panel paper">
           <div className="contact-main">
-            <SectionTitle>Let’s get in touch</SectionTitle>
+            <SectionTitle id="contact">Contact</SectionTitle>
             <p>
-              I’m open to frontend and UI/UX internships. I’d love to hear what
-              your team is working on.
+              I’m open to frontend development and UI/UX internships. Email me
+              to discuss an opportunity or ask about my work.
             </p>
-            <a className="contact-email" href={`mailto:${profile.email}`}>
-              {profile.email}
-            </a>
-            <div className="contact-actions">
-              <CopyEmail email={profile.email} />
-            </div>
-            <SocialLinks />
+            <ul className="contact-links" aria-label="Contact methods">
+              <li>
+                <a
+                  className="contact-method contact-email"
+                  href={`mailto:${profile.email}`}
+                >
+                  <span>Email</span>
+                  <span>{profile.email}</span>
+                </a>
+              </li>
+              {[...profile.socials].reverse().map(({ title, url }) => (
+                <li key={title}>
+                  <a className="contact-method" href={url} {...newTab}>
+                    <span>{title}</span>
+                    <span>{url.replace(/^https:\/\/(www\.)?/, "")}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          {internship.length > 0 ? (
-            <aside className="internship paper">
-              <h3>Internship availability</h3>
-              <dl>
-                {internship.map(({ label, value }) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </aside>
-          ) : (
+          <div className="contact-side">
             <Image
               src="/art/contact.svg"
               className="contact-art"
@@ -204,7 +223,20 @@ export default function Home() {
               width={320}
               height={225}
             />
-          )}
+            {internship.length > 0 && (
+              <aside className="internship paper">
+                <h3>Internship availability</h3>
+                <dl>
+                  {internship.map(({ label, value }) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </aside>
+            )}
+          </div>
         </div>
       </section>
     </main>

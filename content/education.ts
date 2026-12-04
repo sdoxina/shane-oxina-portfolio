@@ -6,7 +6,7 @@ export const education = [
     dates: "Sep 2023 – Present",
   },
   {
-    title: "Information and Communications Technology strand",
+    title: "Information and Communications Technology Strand",
     organization: "Polytechnic University of the Philippines",
     dates: "Aug 2021 – Jun 2023",
   },

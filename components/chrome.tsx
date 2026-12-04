@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { Navigation } from "./interactions";
+import { newTab } from "./links";
 
 export const sections = [
-  { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "credentials", label: "Credentials" },
+  { id: "work", label: "Projects" },
+  { id: "credentials", label: "Certifications" },
+  { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -15,7 +17,7 @@ export function SocialLinks() {
     <ul className="socials" aria-label="Social profiles">
       {profile.socials.map(({ title, url }) => (
         <li key={title}>
-          <a href={url}>
+          <a href={url} {...newTab}>
             <span aria-hidden="true" className="social-icon">
               {title === "GitHub" ? (
                 <svg viewBox="0 0 24 24" fill="currentColor">

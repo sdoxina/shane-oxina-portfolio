@@ -4,7 +4,7 @@ export const profile = {
   summary:
     "I’m a fourth-year IT student who builds responsive web interfaces. My graphic design background shapes how I approach the details, from organizing a screen to making it feel welcoming.",
   about:
-    "I started out designing digital and print assets as a freelance graphic designer. Now I study Information Technology at FEU Institute of Technology, specializing in Web and Mobile Applications. I bring that visual background to frontend development and user-centered interface design.",
+    "I’m a fourth-year Information Technology student at FEU Institute of Technology, specializing in Web and Mobile Applications. I’ve worked as a frontend developer and project manager on case management, mental health, and travel planning projects. My background in graphic design shapes how I organize information and make interfaces easier to use. I’m seeking a frontend development or UI/UX internship.",
   availability: "Open to internships",
   location: "Philippines",
   email: "sdoxina@gmail.com",

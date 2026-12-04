@@ -13,6 +13,55 @@ export function Navigation({
 }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const mobileViewport = matchMedia("(max-width: 920px)");
+    function closeOutside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !menuButton.current?.contains(event.target) &&
+        !navigation.current?.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    }
+
+    function closeOnFocusOutside(event: FocusEvent) {
+      if (
+        event.target instanceof Element &&
+        event.target.matches(":focus-visible")
+      ) {
+        closeOutside(event);
+      }
+    }
+
+    function closeOnDesktop(event: MediaQueryListEvent) {
+      if (!event.matches) setOpen(false);
+    }
+
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOnFocusOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    mobileViewport.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.removeEventListener("click", closeOutside);
+      document.removeEventListener("focusin", closeOnFocusOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+      mobileViewport.removeEventListener("change", closeOnDesktop);
+    };
+  }, [open]);
+
   function toggleTheme() {
     const root = document.documentElement;
     const current =
@@ -26,27 +75,31 @@ export function Navigation({
   }
 
   return (
-    <div
-      className="nav-controls"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          menuButton.current?.focus();
-        }
-      }}
-    >
+    <div className="nav-controls">
       <button
         type="button"
         className="menu-toggle button"
         ref={menuButton}
         aria-expanded={open}
         aria-controls="primary-nav"
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen((isOpen) => !isOpen)}
       >
+        <svg
+          viewBox="0 0 20 20"
+          className="menu-icon"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d={open ? "m5 5 10 10M15 5 5 15" : "M3 5h14M3 10h14M3 15h14"} />
+        </svg>
         {open ? "Close" : "Menu"}
       </button>
       <nav
         className="primary-nav"
+        ref={navigation}
         id="primary-nav"
         aria-label="Primary"
         data-open={open}
@@ -60,9 +113,15 @@ export function Navigation({
           className="button resume-nav"
           href={resume}
           download
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            if (open) {
+              setOpen(false);
+              menuButton.current?.focus();
+            }
+          }}
         >
-          Résumé
+          <span className="resume-desktop">Résumé</span>
+          <span className="resume-mobile">Download résumé</span>
         </a>
       </nav>
       <button
@@ -79,38 +138,6 @@ export function Navigation({
         </span>
       </button>
     </div>
-  );
-}
-
-export function CopyEmail({ email }: { email: string }) {
-  const [message, setMessage] = useState("");
-  const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timeout.current), []);
-
-  return (
-    <>
-      <button
-        type="button"
-        className="button"
-        onClick={async () => {
-          clearTimeout(timeout.current);
-          try {
-            await navigator.clipboard.writeText(email);
-            setMessage("Email copied ✦");
-          } catch {
-            setMessage(
-              "Couldn’t copy. You can select the email address above.",
-            );
-          }
-          timeout.current = setTimeout(() => setMessage(""), 3500);
-        }}
-      >
-        Copy email
-      </button>
-      <p className="copy-feedback" role="status">
-        {message}
-      </p>
-    </>
   );
 }
 

@@ -64,6 +64,9 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <span id="opens-new-tab" hidden>
+          Opens in a new tab
+        </span>
         <Header />
         {children}
         <Footer name={profile.name} />

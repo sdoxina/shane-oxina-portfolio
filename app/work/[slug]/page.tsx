@@ -33,7 +33,7 @@ export default async function CaseStudy({ params }: Props) {
     >
       <div className="shell case-inner">
         <Link className="text-link" href="/#work">
-          ← Selected work
+          ← Projects
         </Link>
         <header>
           <p className="project-meta">
@@ -51,8 +51,8 @@ export default async function CaseStudy({ params }: Props) {
           <aside className="content-note">
             <strong>Content note</strong>
             <p>
-              This project addresses sexual violence. The illustration uses
-              sample data only.
+              This project addresses sexual violence. The screenshot shows the
+              public SASHA homepage.
             </p>
           </aside>
         )}
@@ -62,6 +62,9 @@ export default async function CaseStudy({ params }: Props) {
             alt={project.artwork.alt}
             sizes="(max-width: 900px) 92vw, 820px"
           />
+          {project.artworkCaption && (
+            <figcaption>{project.artworkCaption}</figcaption>
+          )}
         </figure>
         <article className="case-prose">
           <Study />

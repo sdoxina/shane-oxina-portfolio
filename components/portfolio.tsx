@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { type Project } from "@/content/projects";
+import { newTab } from "./links";
 
 export function TagList({ tags }: { tags: string[] }) {
   return (
@@ -11,11 +12,16 @@ export function TagList({ tags }: { tags: string[] }) {
   );
 }
 
-export function SectionTitle({ children }: { children: React.ReactNode }) {
+export function SectionTitle({
+  children,
+  id,
+}: {
+  children: React.ReactNode;
+  id?: string;
+}) {
   return (
-    <h2 className="section-title">
+    <h2 className="section-title" id={id} tabIndex={id ? -1 : undefined}>
       {children}
-      <span aria-hidden="true">✧</span>
     </h2>
   );
 }
@@ -30,12 +36,22 @@ export function ProjectLinks({
   return (
     <div className="project-links">
       {caseStudy && project.caseStudy && (
-        <a className="text-link" href={`/work/${project.slug}/`}>
-          Read case study <span className="sr-only">for {project.title}</span>
+        <a className="button project-action" href={`/work/${project.slug}/`}>
+          Case study <span className="sr-only">for {project.title}</span>
         </a>
       )}
       {project.links?.map(({ label, url }) => (
-        <a key={url} className="text-link" href={url}>
+        <a
+          key={url}
+          className="button project-action"
+          href={url}
+          {...newTab}
+          aria-label={
+            label.includes(project.title)
+              ? undefined
+              : `${label} for ${project.title}`
+          }
+        >
           {label}
         </a>
       ))}
@@ -45,14 +61,19 @@ export function ProjectLinks({
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className={`project-card tone-${project.tone}`}>
-      <div className="project-art">
+    <article
+      className={`project-card tone-${project.tone}${project.featured ? " project-featured" : ""}`}
+    >
+      <figure className="project-art">
         <Image
           {...project.artwork}
           alt={project.artwork.alt}
-          sizes="(max-width: 650px) 92vw, (max-width: 940px) 46vw, 360px"
+          sizes="(max-width: 650px) 92vw, (max-width: 1150px) 46vw, 550px"
         />
-      </div>
+        {project.artworkCaption && (
+          <figcaption>{project.artworkCaption}</figcaption>
+        )}
+      </figure>
       <div className="project-copy">
         <div className="project-meta">
           {project.featured && <span className="featured-label">Featured</span>}
