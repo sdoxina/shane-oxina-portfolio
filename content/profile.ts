@@ -6,7 +6,7 @@ export const profile = {
   about:
     "I’m a fourth-year Information Technology student at FEU Institute of Technology, specializing in Web and Mobile Applications. I’ve worked as a frontend developer and project manager on case management, mental health, and travel planning projects. My background in graphic design shapes how I organize information and make interfaces easier to use. I’m seeking a frontend development or UI/UX internship.",
   availability: "Open to internships",
-  location: "Philippines",
+  location: "Valenzuela, Philippines",
   email: "sdoxina@gmail.com",
   resume: "/resume.pdf",
   socials: [
