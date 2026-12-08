@@ -149,7 +149,7 @@ export function HeroArt() {
       <div className="hero-art">
         <Image
           className="hero-heart-frame"
-          src="/art/deco-heart-frame.webp"
+          src="/assets/img/deco-heart-frame.webp"
           alt=""
           width={1120}
           height={1005}
@@ -162,7 +162,12 @@ export function HeroArt() {
           whileTap={reduce ? undefined : { scale: 0.94 }}
           onClick={() => setCount(count + 1)}
         >
-          <Image src="/art/cc_angel.webp" alt="" width={212} height={212} />
+          <Image
+            src="/assets/img/cc_angel.webp"
+            alt=""
+            width={212}
+            height={212}
+          />
         </motion.button>
         {count > 0 && count % 5 === 0 && (
           <motion.span

@@ -16,12 +16,22 @@ npm run build
 
 The development server prints the local URL. The production build exports static files to `out/`.
 
+## Project structure
+
+| Path                 | Purpose                                                              |
+| -------------------- | -------------------------------------------------------------------- |
+| `app/`               | Next.js routes, layout, metadata, and global styles                  |
+| `components/`        | Navigation, project cards, and shared UI                             |
+| `content/`           | Profile, projects, skills, certifications, education, and experience |
+| `public/assets/img/` | Site artwork and project screenshots, served from `/assets/img/`     |
+| `public/`            | Public files including the résumé and social preview                 |
+
 ## Update the portfolio
 
 - Edit `content/profile.ts` for contact details, social links, and availability.
-- Add a project to `content/projects.ts` and put its artwork under `public/art/`. Link only to visitor-accessible destinations.
-- Edit the other files in `content/` for skills, education, certifications, experience, and current activities. Use `YYYY-MM` for certification dates. The site sorts credentials by issue month.
-- Replace `public/resume.pdf` to update the download. Replace the original SVG artwork in `public/art/` to change the mascot and decorative art.
+- Add a project to `content/projects.ts` and put its artwork under `public/assets/img/`. Use the `/assets/img/` URL in the project entry. Link only to visitor-accessible destinations.
+- Edit the other files in `content/` for skills, education, certifications, and experience. Use `YYYY-MM` for certification dates. The site sorts credentials by issue month.
+- Replace `public/resume.pdf` to update the download. Replace `public/assets/img/cc_angel.webp` to update the mascot.
 - Keep identifying information and real case data out of SAVIRA visuals.
 
 ## Deploy on Vercel

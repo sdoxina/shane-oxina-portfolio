@@ -57,7 +57,7 @@ export const projects: Project[] = [
     ],
     demoUrl: "https://savira-axion.vercel.app",
     githubUrl: "https://github.com/FEU-TECH-AXION/SAVIRA-AXION",
-    image: "/art/savira-homepage.webp",
+    image: "/assets/img/savira-homepage.webp",
     imageAlt:
       "SAVIRA’s public SASHA homepage with a teal ribbon and account and volunteer links",
     tone: "mint",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     ],
     demoUrl: "https://qmass-travelbuddy.vercel.app",
     githubUrl: "https://github.com/FEU-TECH-Q-MASS/QMASS-TravelBuddy",
-    image: "/art/travelbuddy.webp",
+    image: "/assets/img/travelbuddy.webp",
     imageAlt:
       "TravelBuddy homepage with a Palawan coastline and a Start Planning button",
     tone: "yellow",
@@ -114,7 +114,7 @@ export const projects: Project[] = [
     demoUrl: null,
     githubUrl:
       "https://github.com/FEU-TECH-Advance-Web-Design-Ramirez/AWD-Finals-Drapion",
-    image: "/art/soul-speak-homepage.webp",
+    image: "/assets/img/soul-speak-homepage.webp",
     imageAlt:
       "Soul Speak’s Mental Health Services page banner over a photo of a seating area",
     imagePosition: "top", // TODO: Remove this setting when a landscape screenshot is available.

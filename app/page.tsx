@@ -174,8 +174,7 @@ export default function Home() {
           <div className="contact-main">
             <SectionTitle id="contact">Contact</SectionTitle>
             <p>
-              I’m open to frontend development and UI/UX internships. Email me
-              to discuss an opportunity or ask about my work.
+              Have a project in mind or want to connect? Send me a message—I’d love to hear from you.
             </p>
             <ul className="contact-links" aria-label="Contact methods">
               <li>
@@ -199,7 +198,7 @@ export default function Home() {
           </div>
           <div className="contact-side">
             <Image
-              src="/art/contact.svg"
+              src="/assets/img/contact.svg"
               className="contact-art"
               alt=""
               width={320}

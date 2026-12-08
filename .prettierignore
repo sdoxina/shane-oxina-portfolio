@@ -2,7 +2,5 @@ package-lock.json
 .next/
 out/
 next-env.d.ts
-assets/
-pages/
 public/
 
