@@ -45,9 +45,6 @@ export default function Home() {
           </div>
           <h1 id="hero-heading">
             {profile.name}
-            <span aria-hidden="true" className="name-sparkle">
-              ✦
-            </span>
           </h1>
           <p className="hero-role">{profile.headline}</p>
           <p className="hero-description">{profile.summary}</p>
