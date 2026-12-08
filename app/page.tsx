@@ -5,7 +5,6 @@ import { skills } from "@/content/skills";
 import { certifications } from "@/content/certifications";
 import { education } from "@/content/education";
 import { experience } from "@/content/experience";
-import { currently } from "@/content/currently";
 import { HeroArt } from "@/components/interactions";
 import { SocialLinks } from "@/components/chrome";
 import { newTab } from "@/components/links";
@@ -65,30 +64,15 @@ export default function Home() {
         <HeroArt />
       </section>
 
-      <section className="shell section about-layout" aria-labelledby="about">
-        <div>
-          <SectionTitle id="about">About</SectionTitle>
-          <p>{profile.about}</p>
-          {profile.funFacts.length > 0 && (
-            <ul>
-              {profile.funFacts.map((fact) => (
-                <li key={fact}>{fact}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-        {currently.length > 0 && (
-          <aside className="currently paper" aria-label="Currently">
-            <p className="handwritten">Currently</p>
-            <dl>
-              {currently.map(({ label, value }) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
+      <section className="shell section" aria-labelledby="about">
+        <SectionTitle id="about">About</SectionTitle>
+        <p>{profile.about}</p>
+        {profile.funFacts.length > 0 && (
+          <ul>
+            {profile.funFacts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
         )}
       </section>
 

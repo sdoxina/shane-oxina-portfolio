@@ -26,26 +26,49 @@ export function SectionTitle({
   );
 }
 
-function ProjectLinks({ project }: { project: Project }) {
-  if (!project.links?.length) return null;
-
+function ProjectLinks({ title, demoUrl, githubUrl }: Project) {
   return (
     <div className="project-links">
-      {project.links.map(({ label, url }) => (
+      {demoUrl && (
         <a
-          key={url}
-          className="button project-action"
-          href={url}
+          className="button primary project-action"
+          href={demoUrl}
           {...newTab}
-          aria-label={
-            label.includes(project.title)
-              ? undefined
-              : `${label} for ${project.title}`
-          }
+          aria-label={`Live demo for ${title}`}
         >
-          {label}
+          Live demo
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
         </a>
-      ))}
+      )}
+      <a
+        className="button project-action project-source"
+        href={githubUrl}
+        {...newTab}
+        aria-label={`${title} source code on GitHub`}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16" />
+        </svg>
+        GitHub
+      </a>
     </div>
   );
 }
@@ -55,27 +78,50 @@ export function ProjectCard({ project }: { project: Project }) {
     <article
       className={`project-card tone-${project.tone}${project.featured ? " project-featured" : ""}`}
     >
-      <figure className="project-art">
+      <div className="project-art" data-image-position={project.imagePosition}>
         <Image
-          {...project.artwork}
-          alt={project.artwork.alt}
-          sizes="(max-width: 650px) 92vw, (max-width: 1150px) 46vw, 550px"
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes={
+            project.featured
+              ? "(max-width: 927px) 92vw, (max-width: 1200px) 47vw, 540px"
+              : "(max-width: 650px) 92vw, (max-width: 1200px) 46vw, 540px"
+          }
         />
-        {project.artworkCaption && (
-          <figcaption>{project.artworkCaption}</figcaption>
-        )}
-      </figure>
+      </div>
       <div className="project-copy">
-        <div className="project-meta">
-          {project.featured && <span className="featured-label">Featured</span>}
-          {project.role}
-          {project.context && <span> · {project.context}</span>}
-          {project.dates && <span> · {project.dates}</span>}
+        <div className="project-heading">
+          <h3>{project.title}</h3>
+          {project.status && (
+            <span className="project-status">{project.status}</span>
+          )}
         </div>
-        <h3>{project.title}</h3>
-        <p>{project.summary}</p>
-        <TagList tags={project.tags} />
-        <ProjectLinks project={project} />
+        <p className="project-subtitle">{project.subtitle}</p>
+        <div className="project-meta">
+          {project.team !== null && <span>{project.team}-person team </span>}
+          {project.team !== null && (
+            <span className="project-meta-separator" aria-hidden="true">
+              ·{" "}
+            </span>
+          )}
+          <span className="project-dates">{project.dates}</span>
+        </div>
+        <p>{project.description}</p>
+        <div className="project-contribution">
+          <p>
+            <strong>My role</strong> {project.role}
+          </p>
+          <ul>
+            {project.contributions.map((contribution) => (
+              <li key={contribution}>{contribution}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="project-tech">
+          <TagList tags={project.tags} />
+        </div>
+        <ProjectLinks {...project} />
       </div>
     </article>
   );

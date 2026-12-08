@@ -23,7 +23,7 @@ const note = localFont({
   display: "swap",
   weight: "400 700",
 });
-const title = "Shane Oxina | Frontend & UI/UX Intern Candidate";
+const title = "Shane Oxina | IT Student, Web & Mobile";
 const description =
   "I’m Shane D. Oxina, an IT student in the Philippines working on responsive interfaces and open to frontend and UI/UX internships.";
 const themeScript =

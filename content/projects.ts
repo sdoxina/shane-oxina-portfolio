@@ -1,101 +1,123 @@
 export type Project = {
   slug: string;
   title: string;
-  summary: string;
+  subtitle: string;
   role: string;
-  context?: string;
-  dates?: string;
-  artwork: { src: string; alt: string; width: number; height: number };
-  artworkCaption?: string;
-  tone: "mint" | "lavender" | "yellow";
+  team: number | null;
+  dates: string;
+  status: string | null;
+  description: string;
+  contributions: string[];
   tags: string[];
-  links?: { label: string; url: string }[];
+  demoUrl: string | null;
+  githubUrl: string;
+  image: string;
+  imageAlt: string;
+  imagePosition?: "top";
+  tone: "mint" | "lavender" | "yellow";
   featured?: boolean;
 };
 
-const role = "Frontend Developer & Project Manager";
+const role = "Web Frontend Developer & Project Manager";
 
 export const projects: Project[] = [
   {
     slug: "savira",
     title: "SAVIRA",
-    summary:
-      "Designed and built the interface for a sexual violence case management system, including a heatmap of reported cases and NLP-assisted tools for volunteer evaluation and case report management.",
+    subtitle: "Sexual Violence Case Management System",
     role,
-    context: "Capstone project",
+    team: 3,
     dates: "Sep 2025 – Jul 2026",
-    artwork: {
-      src: "/art/savira-homepage.webp",
-      alt: "The public SASHA homepage with its navigation, teal ribbon artwork, and account and volunteer actions",
-      width: 1440,
-      height: 781,
-    },
-    artworkCaption: "SAVIRA public homepage",
-    tone: "mint",
+    status: "Capstone",
+    description:
+      "A web and mobile case management system built for Scouts Against Sexual Harassment and Abuse (SASHA), a civil society organization (CSO) dedicated to protecting children, women, youth, and LGBTQIA+ individuals from sexual harassment and abuse. Its six modules cover case management, volunteer applications, project tracking, legal review, heatmap visualization, and reports, with NLP-assisted tools for volunteer evaluation and case report management.",
+    contributions: [
+      "Designed and built the web interfaces for all six modules.",
+      "Planned and assigned tasks, and tracked deadlines through to the capstone defense.",
+      "Led QA testing and coordinated bug fixes before turnover.",
+    ],
     tags: [
       "Next.js",
       "React",
+      "JavaScript",
       "Bootstrap",
-      "Mapbox API",
-      "Supabase (PostgreSQL, Auth)",
+      "React Native",
+      "Expo",
+      "Tailwind CSS (NativeWind)",
       "Node.js",
       "Express.js",
+      "REST APIs",
+      "Supabase (PostgreSQL, Auth)",
+      "Supabase Storage",
+      "Mapbox API",
+      "Groq API",
+      "Firebase Cloud Messaging",
+      "Render",
+      "Git",
     ],
-    links: [
-      { label: "Visit SAVIRA", url: "https://www.saviraphilippines.org/" },
-      {
-        label: "GitHub",
-        url: "https://github.com/FEU-TECH-AXION/SAVIRA-AXION",
-      },
-    ],
+    demoUrl: "https://savira-axion.vercel.app",
+    githubUrl: "https://github.com/FEU-TECH-AXION/SAVIRA-AXION",
+    image: "/art/savira-homepage.webp",
+    imageAlt:
+      "SAVIRA’s public SASHA homepage with a teal ribbon and account and volunteer links",
+    tone: "mint",
     featured: true,
   },
   {
     slug: "travelbuddy",
     title: "TravelBuddy",
-    summary:
-      "Built the frontend for a Philippines travel platform where users can discover destinations, plan itineraries with AI assistance, and preview routes on a map.",
+    subtitle: "AI-Assisted Philippines Trip Planner",
     role,
-    context: "5-person team project",
+    team: 5,
     dates: "Nov 2026",
-    artwork: {
-      src: "/art/travelbuddy.webp",
-      alt: "TravelBuddy homepage with a Palawan coastline and a Start Planning button",
-      width: 960,
-      height: 540,
-    },
-    tone: "yellow",
-    tags: ["Next.js", "React", "Tailwind CSS", "Express.js", "Supabase Auth"],
-    links: [
-      { label: "Live demo", url: "https://qmass-travelbuddy.vercel.app/" },
-      {
-        label: "GitHub",
-        url: "https://github.com/FEU-TECH-Q-MASS/QMASS-TravelBuddy",
-      },
+    status: null,
+    description:
+      "A web platform that helps travelers plan trips in the Philippines through destination discovery, AI-assisted itinerary planning, and map-based route previews. The platform uses demo data for hotels and flights.",
+    contributions: [
+      "Built the web interface using Next.js (App Router), React, and Tailwind CSS.",
+      "Designed responsive layouts for the trip planning flow.",
+      "Assigned tasks, monitored progress, and kept the project on schedule.",
+      "Led QA testing and coordinated fixes before release.",
     ],
+    tags: [
+      "Next.js (App Router)",
+      "React",
+      "Tailwind CSS",
+      "Express.js",
+      "Supabase Auth",
+      "Google Gemini API",
+      "Google Routes and Maps Embed APIs",
+    ],
+    demoUrl: "https://qmass-travelbuddy.vercel.app",
+    githubUrl: "https://github.com/FEU-TECH-Q-MASS/QMASS-TravelBuddy",
+    image: "/art/travelbuddy.webp",
+    imageAlt:
+      "TravelBuddy homepage with a Palawan coastline and a Start Planning button",
+    tone: "yellow",
   },
   {
     slug: "soul-speak",
     title: "Soul Speak",
-    summary:
-      "Developed responsive pages for a mental wellness website with guided meditation playback, interactive mood journaling, and a mental health resource library.",
+    subtitle: "Mental Wellness Resource Website",
     role,
-    context: "5-person team project",
-    dates: "Mar – Apr 2025",
-    artwork: {
-      src: "/art/soul-speak-homepage.webp",
-      alt: "Soul Speak’s Mental Health Services page showing guided meditation, a mood journal, and a personality test",
-      width: 1440,
-      height: 4663,
-    },
-    artworkCaption: "Soul Speak Mental Health Services page",
-    tone: "lavender",
-    tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
-    links: [
-      {
-        label: "GitHub",
-        url: "https://github.com/FEU-TECH-Advance-Web-Design-Ramirez/AWD-Finals-Drapion",
-      },
+    team: 5,
+    dates: "Mar 2025 – Apr 2025",
+    status: null, // TODO: Add a status label if there is a confirmed one.
+    description:
+      "A responsive website that offers guided meditations, a mood journal, and a mental health resource library.",
+    contributions: [
+      "Built responsive pages for the resource library using HTML, CSS, JavaScript, and Bootstrap.",
+      "Organized tasks and timelines, and tracked progress to meet the deadline.",
+      "Led QA testing across pages and devices, and fixed layout and functionality issues.",
     ],
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    demoUrl: null,
+    githubUrl:
+      "https://github.com/FEU-TECH-Advance-Web-Design-Ramirez/AWD-Finals-Drapion",
+    image: "/art/soul-speak-homepage.webp",
+    imageAlt:
+      "Soul Speak’s Mental Health Services page banner over a photo of a seating area",
+    imagePosition: "top", // TODO: Remove this setting when a landscape screenshot is available.
+    tone: "lavender",
   },
 ];
