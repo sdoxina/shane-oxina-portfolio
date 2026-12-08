@@ -40,9 +40,6 @@ export function Header() {
     <header className="site-header">
       <div className="shell header-inner">
         <Link className="brand" href="/" aria-label={`${profile.name} home`}>
-          <span className="brand-mark" aria-hidden="true">
-            ✿
-          </span>
           Shane Oxina
         </Link>
         <Navigation sections={sections} resume={profile.resume} />

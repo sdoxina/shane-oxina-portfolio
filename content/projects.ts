@@ -3,6 +3,7 @@ export type Project = {
   title: string;
   summary: string;
   role: string;
+  context?: string;
   dates?: string;
   artwork: { src: string; alt: string; width: number; height: number };
   artworkCaption?: string;
@@ -10,7 +11,6 @@ export type Project = {
   tags: string[];
   links?: { label: string; url: string }[];
   featured?: boolean;
-  caseStudy?: boolean;
 };
 
 const role = "Frontend Developer & Project Manager";
@@ -20,8 +20,9 @@ export const projects: Project[] = [
     slug: "savira",
     title: "SAVIRA",
     summary:
-      "A sexual violence case management system with heatmap visualization and NLP-assisted volunteer evaluation.",
+      "Designed and built the interface for a sexual violence case management system, including a heatmap of reported cases and NLP-assisted tools for volunteer evaluation and case report management.",
     role,
+    context: "Capstone project",
     dates: "Sep 2025 – Jul 2026",
     artwork: {
       src: "/art/savira-homepage.webp",
@@ -31,7 +32,15 @@ export const projects: Project[] = [
     },
     artworkCaption: "SAVIRA public homepage",
     tone: "mint",
-    tags: ["Next.js", "React", "Bootstrap", "Mapbox GL JS", "Supabase"],
+    tags: [
+      "Next.js",
+      "React",
+      "Bootstrap",
+      "Mapbox API",
+      "Supabase (PostgreSQL, Auth)",
+      "Node.js",
+      "Express.js",
+    ],
     links: [
       { label: "Visit SAVIRA", url: "https://www.saviraphilippines.org/" },
       {
@@ -40,14 +49,15 @@ export const projects: Project[] = [
       },
     ],
     featured: true,
-    caseStudy: true,
   },
   {
     slug: "travelbuddy",
     title: "TravelBuddy",
     summary:
-      "A Q-MASS team project for browsing destinations and planning a trip around your dates, interests, and budget.",
+      "Built the frontend for a Philippines travel platform where users can discover destinations, plan itineraries with AI assistance, and preview routes on a map.",
     role,
+    context: "5-person team project",
+    dates: "Nov 2026",
     artwork: {
       src: "/art/travelbuddy.webp",
       alt: "TravelBuddy homepage with a Palawan coastline and a Start Planning button",
@@ -55,7 +65,7 @@ export const projects: Project[] = [
       height: 540,
     },
     tone: "yellow",
-    tags: ["Next.js", "React", "Tailwind CSS", "Supabase Auth"],
+    tags: ["Next.js", "React", "Tailwind CSS", "Express.js", "Supabase Auth"],
     links: [
       { label: "Live demo", url: "https://qmass-travelbuddy.vercel.app/" },
       {
@@ -63,30 +73,29 @@ export const projects: Project[] = [
         url: "https://github.com/FEU-TECH-Q-MASS/QMASS-TravelBuddy",
       },
     ],
-    caseStudy: true,
-    // TODO: Confirm project dates and the individual frontend scope.
   },
   {
     slug: "soul-speak",
     title: "Soul Speak",
     summary:
-      "A school project for guided meditation, mood journaling, and scheduling access to professional resources.",
+      "Developed responsive pages for a mental wellness website with guided meditation playback, interactive mood journaling, and a mental health resource library.",
     role,
+    context: "5-person team project",
     dates: "Mar – Apr 2025",
     artwork: {
-      src: "/art/soul-speak.svg",
-      alt: "Illustration of a meditation interface and mood journal",
-      width: 640,
-      height: 370,
+      src: "/art/soul-speak-homepage.webp",
+      alt: "Soul Speak’s Mental Health Services page showing guided meditation, a mood journal, and a personality test",
+      width: 1440,
+      height: 4663,
     },
+    artworkCaption: "Soul Speak Mental Health Services page",
     tone: "lavender",
-    tags: ["HTML", "CSS", "JavaScript", "Bootstrap 5"],
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
     links: [
       {
         label: "GitHub",
         url: "https://github.com/FEU-TECH-Advance-Web-Design-Ramirez/AWD-Finals-Drapion",
       },
     ],
-    caseStudy: true,
   },
 ];

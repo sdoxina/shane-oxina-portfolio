@@ -26,21 +26,12 @@ export function SectionTitle({
   );
 }
 
-export function ProjectLinks({
-  project,
-  caseStudy = true,
-}: {
-  project: Project;
-  caseStudy?: boolean;
-}) {
+function ProjectLinks({ project }: { project: Project }) {
+  if (!project.links?.length) return null;
+
   return (
     <div className="project-links">
-      {caseStudy && project.caseStudy && (
-        <a className="button project-action" href={`/work/${project.slug}/`}>
-          Case study <span className="sr-only">for {project.title}</span>
-        </a>
-      )}
-      {project.links?.map(({ label, url }) => (
+      {project.links.map(({ label, url }) => (
         <a
           key={url}
           className="button project-action"
@@ -78,6 +69,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="project-meta">
           {project.featured && <span className="featured-label">Featured</span>}
           {project.role}
+          {project.context && <span> · {project.context}</span>}
           {project.dates && <span> · {project.dates}</span>}
         </div>
         <h3>{project.title}</h3>

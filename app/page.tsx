@@ -48,6 +48,7 @@ export default function Home() {
           </h1>
           <p className="hero-role">{profile.headline}</p>
           <p className="hero-description">{profile.summary}</p>
+          <TagList tags={profile.focusAreas} />
           <div className="hero-actions">
             <a className="button primary" href="#work">
               View projects
