@@ -148,25 +148,25 @@ export function HeroArt() {
     <MotionConfig reducedMotion="user">
       <div className="hero-art">
         <Image
-          className="hero-heart-frame"
-          src="/assets/img/deco-heart-frame.webp"
+          className="hero-gingham-frame"
+          src="/assets/img/gingham-blue.webp"
           alt=""
-          width={1120}
-          height={1005}
+          width={800}
+          height={800}
           preload
         />
         <motion.button
           type="button"
           className="mascot"
-          aria-label="Say hello to CC Angel"
+          aria-label="Say hello to the cat loaf"
           whileTap={reduce ? undefined : { scale: 0.94 }}
           onClick={() => setCount(count + 1)}
         >
           <Image
-            src="/assets/img/cc_angel.webp"
+            src="/assets/img/violet-blue-cat-loaf.webp"
             alt=""
-            width={212}
-            height={212}
+            width={256}
+            height={256}
           />
         </motion.button>
         {count > 0 && count % 5 === 0 && (

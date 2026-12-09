@@ -337,15 +337,15 @@ button {
   max-width: 25rem;
   justify-self: center;
 }
-.hero-heart-frame {
+.hero-gingham-frame {
   display: block;
   width: 100%;
   height: auto;
 }
 .mascot {
   position: absolute;
-  width: 94%;
-  left: 53%;
+  width: 64%;
+  left: 50%;
   top: 50%;
   translate: -50% -50%;
   border-radius: 40%;
@@ -365,7 +365,7 @@ button {
   position: absolute;
   z-index: 1;
   top: 100%;
-  left: 53%;
+  left: 50%;
   translate: -50% 0;
   margin-top: 0.25rem;
   white-space: nowrap;
