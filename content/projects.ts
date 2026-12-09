@@ -77,7 +77,7 @@ export const projects: Project[] = [
       "Built the web interface using Next.js (App Router), React, and Tailwind CSS.",
       "Designed responsive layouts for the trip planning flow.",
       "Assigned tasks, monitored progress, and kept the project on schedule.",
-      "Led QA testing and coordinated fixes before release.",
+      "Led QA testing and coordinated fixes.",
     ],
     tags: [
       "Next.js (App Router)",
